@@ -1,10 +1,10 @@
 import json
-podex="podex.json"
-def charger(podex):
-    with open(podex, "r",encoding="utf-8") as f:
+pokedex="pokedex.json"
+def charger(pokedex):
+    with open(pokedex, "r",encoding="utf-8") as f:
         fichier= json.load(f)
-    return fichieru
-def sauvgarder(podex,fichier):
-    with open(podex,"w",encoding="utf-8")as f:
+    return fichier
+def sauvgarder(pokedex,fichier):
+    with open(pokedex,"w",encoding="utf-8")as f:
         json.dump(fichier,f,indent=4)
 
