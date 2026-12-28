@@ -5,7 +5,7 @@ pokedex = "pokedex.json"
 
 def afficher(podex):
     for p in podex:
-        print(f"{p['nom']}, {p['taille']}, {p['poids']}"),
+        print(f"{p['nom']}, {p['taille']}, {p['poids']}")
 
 
 def ajouter(podex, nom, taille, poids):
@@ -44,6 +44,8 @@ def menu():
                     ajouter(podex, p['nom'], p['taille'], p['poids'])
                     sauvegarder(pokedex, podex)
                     print("ajout avec succe")
+                else:
+                    print("introuvable")
         elif choix == "3":
             nom = donner_nom()
             if nom:
