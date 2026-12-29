@@ -1,8 +1,6 @@
 from fichier import charger, sauvegarder
 from api import chercher
-pokedex = "pokedex.json"
-
-
+pokedex ="pokedex.json"
 def afficher(podex):
     for p in podex:
         print(f"{p['nom']}, {p['taille']}, {p['poids']}")
@@ -10,8 +8,6 @@ def afficher(podex):
 
 def ajouter(podex, nom, taille, poids):
     podex.append({"nom": nom, "taille": taille, "poids": poids})
-
-
 def rechercher(podex, nom):
     for p in podex:
         if p["nom"] == nom:
@@ -20,17 +16,13 @@ def rechercher(podex, nom):
     p = chercher(nom)
     if p:
         print(p['nom'], p['taille'], p['poids'])
-
-
 def donner_nom():
     nom = input("nom : ")
     if not nom:
         print("saisie invalide")
-    return nom
-
-
+    return nom 
 def menu():
-    podex = charger(pokedex)
+    podex =charger(pokedex)
     while True:
         print("1.afficher -2.ajouter -3.rechercher -4.quiter")
         choix = input("choix :")
@@ -39,13 +31,17 @@ def menu():
         elif choix == "2":
             nom = donner_nom()
             if nom:
-                p = chercher(nom)
+                p =chercher(nom)
                 if p:
                     ajouter(podex, p['nom'], p['taille'], p['poids'])
                     sauvegarder(pokedex, podex)
                     print("ajout avec succe")
                 else:
+<<<<<<< Updated upstream
                     print("introuvable")
+=======
+                    print("pokemon introuvable")
+>>>>>>> Stashed changes
         elif choix == "3":
             nom = donner_nom()
             if nom:
@@ -55,6 +51,4 @@ def menu():
             break
         else:
             print("choix invalide")
-
-
 menu()
